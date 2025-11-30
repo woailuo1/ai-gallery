@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI美女图库 - 数字艺术创作</title>
+    <meta name="description" content="精选AI生成的数字美女艺术图片，人工智能创意作品展示">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0a0a0a; color: #fff; padding: 20px; }
+        header { text-align: center; padding: 40px 0; border-bottom: 1px solid #333; }
+        h1 { font-size: 2.5em; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .filter-bar { margin: 30px auto; max-width: 800px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        button { padding: 10px 20px; border: 1px solid #444; background: #1a1a1a; color: #fff; border-radius: 25px; cursor: pointer; transition: all 0.3s; }
+        button:hover, button.active { background: linear-gradient(45deg, #ff6b6b, #4ecdc4); border-color: transparent; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1400px; margin: 0 auto; }
+        .image-card { position: relative; overflow: hidden; border-radius: 10px; cursor: pointer; transition: transform 0.3s; background: #1a1a1a; }
+        .image-card:hover { transform: scale(1.05); }
+        .image-card img { width: 100%; height: 400px; object-fit: cover; display: block; }
+        .image-info { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; transform: translateY(100%); transition: transform 0.3s; }
+        .image-card:hover .image-info { transform: translateY(0); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; cursor: zoom-out; }
+        .modal img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 90%; max-height: 90%; border-radius: 10px; }
+        @media (max-width: 768px) { .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AI美女图库</h1>
+        <p style="color: #888;">人工智能数字艺术创作展示</p>
+    </header>
+    <div class="filter-bar">
+        <button class="active" onclick="filterImages('all')">全部</button>
+        <button onclick="filterImages('bikini')">泳装</button>
+        <button onclick="filterImages('fashion')">时尚</button>
+        <button onclick="filterImages('sport')">运动</button>
+        <button onclick="filterImages('cosplay')">COSPLAY</button>
+    </div>
+    <div class="gallery" id="gallery">
+        <div class="image-card" data-category="bikini">
+            <img src="https://picsum.photos/300/400?random=1" alt="AI生成美女">
+            <div class="image-info"><h3>夏日海滩</h3><p>AI生成 · 泳装系列</p></div>
+        </div>
+        <div class="image-card" data-category="fashion">
+            <img src="https://picsum.photos/300/400?random=2" alt="AI生成美女">
+            <div class="image-info"><h3>都市丽人</h3><p>AI生成 · 时尚系列</p></div>
+        </div>
+        <div class="image-card" data-category="sport">
+            <img src="https://picsum.photos/300/400?random=3" alt="AI生成美女">
+            <div class="image-info"><h3>活力运动</h3><p>AI生成 · 运动系列</p></div>
+        </div>
+        <div class="image-card" data-category="cosplay">
+            <img src="https://picsum.photos/300/400?random=4" alt="AI生成美女">
+            <div class="image-info"><h3>角色扮演</h3><p>AI生成 · COSPLAY系列</p></div>
+        </div>
+        <div class="image-card" data-category="bikini">
+            <img src="https://picsum.photos/300/400?random=5" alt="AI生成美女">
+            <div class="image-info"><h3>热带风情</h3><p>AI生成 · 泳装系列</p></div>
+        </div>
+        <div class="image-card" data-category="fashion">
+            <img src="https://picsum.photos/300/400?random=6" alt="AI生成美女">
+            <div class="image-info"><h3>优雅时尚</h3><p>AI生成 · 时尚系列</p></div>
+        </div>
+    </div>
+    <div class="modal" id="modal" onclick="closeModal()"><img id="modalImg" src="" alt=""></div>
+    
+    <footer style="text-align: center; padding: 40px; color: #666; font-size: 14px;">
+        <p>本站所有图片均由人工智能生成，如有侵权请联系删除 | <a href="mailto:contact@example.com" style="color: #888;">联系我们</a></p>
+    </footer>
+    
+    <script>
+        document.querySelectorAll('.image-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.tagName === 'IMG') {
+                    document.getElementById('modalImg').src = e.target.src;
+                    document.getElementById('modal').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function filterImages(category) {
+            const cards = document.querySelectorAll('.image-card');
+            const buttons = document.querySelectorAll('.filter-bar button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            cards.forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
